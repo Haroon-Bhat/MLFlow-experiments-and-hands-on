@@ -87,7 +87,7 @@ def inference_multimodel():
 
     # get the champion model
     model_uri = f"models:/{registered_model_name}@champion"
-    model = mlflow.pyfunc.load_model(model_uri, model_config={"algo": None})
-
+    #model = mlflow.pyfunc.load_model(model_uri, model_config={"algo": None})
+    model = mlflow.pyfunc.load_model(model_uri, model_config={"algo": algo})
     predictions = model.predict(x_test)
     print(predictions)

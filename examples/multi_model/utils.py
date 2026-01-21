@@ -54,26 +54,48 @@ def get_model_signature(
     )
 
 
+# def set_alias(model_name: str):
+#     """
+#     Set the alias for the model
+#     """
+#     # search versions
+#     client = mlflow.MlflowClient()
+#     model_versions = client.search_model_versions(f"name='{model_name}'")
+
+#     # set alias to the latest version
+#     latest_version = model_versions[0].version
+#     client.set_registered_model_alias(
+#         name=model_name,
+#         version=latest_version,
+#         alias="champion",
+#     )
+
+#     # set alias to the second latest version
+#     second_latest_version = model_versions[1].version
+#     client.set_registered_model_alias(
+#         name=model_name,
+#         version=second_latest_version,
+#         alias="challenger",
+#     )
 def set_alias(model_name: str):
-    """
-    Set the alias for the model
-    """
-    # search versions
+    #     """
+#     Set the alias for the model
+#     """
     client = mlflow.MlflowClient()
-    model_versions = client.search_model_versions(f"name='{model_name}'")
-
-    # set alias to the latest version
+    model_versions = list(client.search_model_versions(f"name='{model_name}'"))
+    
+    if not model_versions:
+        return  # No versions yet
+    
+    # Sort by version DESC (latest first)
+    model_versions.sort(key=lambda mv: int(mv.version), reverse=True)
     latest_version = model_versions[0].version
-    client.set_registered_model_alias(
-        name=model_name,
-        version=latest_version,
-        alias="champion",
-    )
+    
+    # Use ALLOWED alias names (NOT "latest")
+    client.set_registered_model_alias(model_name, "champion", latest_version)
+    
+    # Only set challenger if 2+ versions exist
+    if len(model_versions) > 1:
+        second_latest_version = model_versions[1].version
+        client.set_registered_model_alias(model_name, "challenger", second_latest_version)
 
-    # set alias to the second latest version
-    second_latest_version = model_versions[1].version
-    client.set_registered_model_alias(
-        name=model_name,
-        version=second_latest_version,
-        alias="challenger",
-    )

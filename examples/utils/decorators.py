@@ -1,9 +1,17 @@
-from examples.utils.file_utils import get_root_dir
-from examples.utils.mlflow_utils import get_or_create_experiment
+from .file_utils import get_root_dir
+from .mlflow_utils import get_or_create_experiment
+# from utils.file_utils import get_root_dir
+# from utils.mlflow_utils import get_or_create_experiment
 import mlflow
 
 from typing import Optional
 from typing import Dict
+
+
+import sys
+from pathlib import Path
+
+from mlflow_for_ml_dev.src.utils.folder_operations import get_project_root
 
 
 def mlflow_experiment(name: str, tags: Optional[Dict[str, str]] = None):
@@ -17,6 +25,11 @@ def mlflow_experiment(name: str, tags: Optional[Dict[str, str]] = None):
     :param tags: A dictionary of tags to associate with the experiment.
     :return: A decorator function that sets the MLflow experiment.
     """
+    ####
+    def get_project_root() -> Path:
+        return Path(__file__).parents[3]
+
+###
 
     def decorator(func, name=name, tags=tags):
         """
@@ -64,7 +77,24 @@ def mlflow_tracking_uri(func):
 
     def wrapper(*args, **kwargs):
         print("Setting MLflow tracking URI...")
-        mlflow.set_tracking_uri(uri=(get_root_dir() / "mlruns").as_uri())
+                ####added by me ############
+        #Auto-detect project root (adjust level as needed)
+        project_root = Path.cwd()
+        while 'mlflow_for_ml_dev' not in [f.name for f in project_root.iterdir()]:
+            project_root = project_root.parent
+            if project_root == project_root.parent:
+                print("❌ Project root not found!")
+                break
+        sys.path.insert(0, str(project_root))
+        print(f"✅ Using project root: {project_root}")
+        sys.path.insert(0, str(project_root / 'mlflow_for_ml_dev'))
+        mlflow.set_tracking_uri((get_project_root() / 'mlruns').as_uri())
+
+
+
+    ###########################
+
+        #mlflow.set_tracking_uri(uri=(get_root_dir() / "mlruns").as_uri())
         return func(*args, **kwargs)
 
     return wrapper

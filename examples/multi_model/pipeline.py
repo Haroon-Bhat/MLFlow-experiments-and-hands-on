@@ -13,7 +13,7 @@ class MultiClassifier(mlflow.pyfunc.PythonModel):
         """
         Train the models
 
-        :param x: The input data
+        :param x: The input dataclea
         :param y: The target data
 
         """

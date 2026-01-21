@@ -6,6 +6,12 @@ from examples.utils.decorators import mlflow_client
 from examples.utils.decorators import mlflow_experiment
 from examples.utils.mlflow_utils import set_alias_to_latest_version
 
+# from iris_classifier.data import get_train_test_data
+# from examples.utils.decorators import mlflow_tracking_uri
+# from examples.utils.decorators import mlflow_client
+# from examples.utils.decorators import mlflow_experiment
+# from examples.utils.mlflow_utils import set_alias_to_latest_version
+
 from mlflow.models import infer_signature
 import mlflow
 
