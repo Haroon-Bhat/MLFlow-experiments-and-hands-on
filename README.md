@@ -217,9 +217,3 @@ If you want to contribute to this project and make it better, your help is very 
 - Spreading the word
 - Sharing the project
   
-## Contact
-
-If you need to contact me, you can reach me at:
-
-- [manuelgilsitio@gmail.com](manuelgilsitio@gmail.com)
-- [linkedin](www.linkedin.com/in/manuelgilmatheus)
